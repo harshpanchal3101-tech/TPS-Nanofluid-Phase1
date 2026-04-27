@@ -1,0 +1,53 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Version:  11
+    \\  /    A nd           | Website:  www.openfoam.org
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      p_rgh;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [1 -1 -2 0 0 0 0];
+
+internalField   uniform 101325;
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedFluxPressure;
+        value           uniform 101325;
+    }
+    outlet
+    {
+        type            zeroGradient;
+    }
+    topWall
+    {
+        type            fixedFluxPressure;
+        value           uniform 101325;
+    }
+    bottomWall
+    {
+        type            fixedFluxPressure;
+        value           uniform 101325;
+    }
+    leftWall
+    {
+        type            fixedFluxPressure;
+        value           uniform 101325;
+    }
+    rightWall
+    {
+        type            fixedFluxPressure;
+        value           uniform 101325;
+    }
+}
+
+// ************************************************************************* //
